@@ -1,0 +1,790 @@
+{
+  "openapi": "3.0.0",
+  "info": {
+    "title": "Game Library API",
+    "version": "1.0.0",
+    "description": "REST API for managing video games and game developers."
+  },
+  "servers": [
+    {
+      "url": "http://localhost:8080",
+      "description": "Local development server"
+    }
+  ],
+  "tags": [
+    {
+      "name": "Games",
+      "description": "Create, read, update, and delete video games."
+    },
+    {
+      "name": "Developers",
+      "description": "Create, read, update, and delete game developers."
+    }
+  ],
+  "components": {
+    "schemas": {
+      "Game": {
+        "type": "object",
+        "required": [
+          "title",
+          "genre",
+          "platform",
+          "releaseDate",
+          "developer",
+          "publisher",
+          "rating",
+          "completed",
+          "description"
+        ],
+        "properties": {
+          "_id": {
+            "type": "string",
+            "description": "MongoDB document ID.",
+            "example": "6a612f69ed48a5b853846211",
+            "readOnly": true
+          },
+          "title": {
+            "type": "string",
+            "example": "The Legend of Zelda: Breath of the Wild"
+          },
+          "genre": {
+            "type": "string",
+            "example": "Action-adventure"
+          },
+          "platform": {
+            "type": "string",
+            "example": "Nintendo Switch"
+          },
+          "releaseDate": {
+            "type": "string",
+            "format": "date",
+            "example": "2017-03-03"
+          },
+          "developer": {
+            "type": "string",
+            "example": "Nintendo EPD"
+          },
+          "publisher": {
+            "type": "string",
+            "example": "Nintendo"
+          },
+          "rating": {
+            "type": "number",
+            "format": "float",
+            "minimum": 0,
+            "maximum": 10,
+            "example": 9.5
+          },
+          "completed": {
+            "type": "boolean",
+            "example": true
+          },
+          "description": {
+            "type": "string",
+            "example": "An open-world adventure game set in Hyrule."
+          }
+        }
+      },
+      "GameInput": {
+        "type": "object",
+        "required": [
+          "title",
+          "genre",
+          "platform",
+          "releaseDate",
+          "developer",
+          "publisher",
+          "rating",
+          "completed",
+          "description"
+        ],
+        "properties": {
+          "title": {
+            "type": "string",
+            "example": "The Legend of Zelda: Breath of the Wild"
+          },
+          "genre": {
+            "type": "string",
+            "example": "Action-adventure"
+          },
+          "platform": {
+            "type": "string",
+            "example": "Nintendo Switch"
+          },
+          "releaseDate": {
+            "type": "string",
+            "format": "date",
+            "example": "2017-03-03"
+          },
+          "developer": {
+            "type": "string",
+            "example": "Nintendo EPD"
+          },
+          "publisher": {
+            "type": "string",
+            "example": "Nintendo"
+          },
+          "rating": {
+            "type": "number",
+            "format": "float",
+            "minimum": 0,
+            "maximum": 10,
+            "example": 10
+          },
+          "completed": {
+            "type": "boolean",
+            "example": true
+          },
+          "description": {
+            "type": "string",
+            "example": "An open-world adventure game."
+          }
+        }
+      },
+      "Developer": {
+        "type": "object",
+        "required": [
+          "name",
+          "country",
+          "foundedYear",
+          "website",
+          "active"
+        ],
+        "properties": {
+          "_id": {
+            "type": "string",
+            "description": "MongoDB document ID.",
+            "example": "6a614326ed48a5b853846212",
+            "readOnly": true
+          },
+          "name": {
+            "type": "string",
+            "example": "Nintendo EPD"
+          },
+          "country": {
+            "type": "string",
+            "example": "Japan"
+          },
+          "foundedYear": {
+            "type": "integer",
+            "example": 2015
+          },
+          "website": {
+            "type": "string",
+            "format": "uri",
+            "example": "https://www.nintendo.com"
+          },
+          "active": {
+            "type": "boolean",
+            "example": true
+          }
+        }
+      },
+      "DeveloperInput": {
+        "type": "object",
+        "required": [
+          "name",
+          "country",
+          "foundedYear",
+          "website",
+          "active"
+        ],
+        "properties": {
+          "name": {
+            "type": "string",
+            "example": "Nintendo EPD"
+          },
+          "country": {
+            "type": "string",
+            "example": "Japan"
+          },
+          "foundedYear": {
+            "type": "integer",
+            "example": 2015
+          },
+          "website": {
+            "type": "string",
+            "format": "uri",
+            "example": "https://www.nintendo.com"
+          },
+          "active": {
+            "type": "boolean",
+            "example": true
+          }
+        }
+      },
+      "CreatedResponse": {
+        "type": "object",
+        "properties": {
+          "message": {
+            "type": "string",
+            "example": "Resource created successfully."
+          },
+          "id": {
+            "type": "string",
+            "example": "6a612f69ed48a5b853846211"
+          }
+        }
+      },
+      "SuccessResponse": {
+        "type": "object",
+        "properties": {
+          "message": {
+            "type": "string",
+            "example": "Operation completed successfully."
+          }
+        }
+      },
+      "ErrorResponse": {
+        "type": "object",
+        "properties": {
+          "message": {
+            "type": "string",
+            "example": "An error occurred."
+          }
+        }
+      },
+      "ValidationError": {
+        "type": "object",
+        "properties": {
+          "errors": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "field": {
+                  "type": "string",
+                  "example": "rating"
+                },
+                "message": {
+                  "type": "string",
+                  "example": "Rating must be between 0 and 10."
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "parameters": {
+      "GameId": {
+        "name": "id",
+        "in": "path",
+        "required": true,
+        "description": "MongoDB ID of the game.",
+        "schema": {
+          "type": "string"
+        },
+        "example": "6a612f69ed48a5b853846211"
+      },
+      "DeveloperId": {
+        "name": "id",
+        "in": "path",
+        "required": true,
+        "description": "MongoDB ID of the developer.",
+        "schema": {
+          "type": "string"
+        },
+        "example": "6a614326ed48a5b853846212"
+      }
+    }
+  },
+  "paths": {
+    "/games": {
+      "get": {
+        "tags": [
+          "Games"
+        ],
+        "summary": "Get all games",
+        "description": "Returns every game in the games collection.",
+        "operationId": "getAllGames",
+        "responses": {
+          "200": {
+            "description": "Games retrieved successfully.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/Game"
+                  }
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal server error.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "Games"
+        ],
+        "summary": "Create a game",
+        "description": "Creates a new game after validating the request body.",
+        "operationId": "createGame",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/GameInput"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Game created successfully.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CreatedResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid game data.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ValidationError"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal server error.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/games/{id}": {
+      "get": {
+        "tags": [
+          "Games"
+        ],
+        "summary": "Get one game",
+        "description": "Returns one game using its MongoDB document ID.",
+        "operationId": "getGameById",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/GameId"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Game retrieved successfully.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Game"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid MongoDB game ID.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Game not found.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal server error.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "Games"
+        ],
+        "summary": "Update a game",
+        "description": "Updates an existing game using its MongoDB document ID.",
+        "operationId": "updateGame",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/GameId"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/GameInput"
+              }
+            }
+          }
+        },
+        "responses": {
+          "204": {
+            "description": "Game updated successfully."
+          },
+          "400": {
+            "description": "Invalid game ID or invalid game data.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ValidationError"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Game not found.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal server error.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "Games"
+        ],
+        "summary": "Delete a game",
+        "description": "Deletes a game using its MongoDB document ID.",
+        "operationId": "deleteGame",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/GameId"
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Game deleted successfully."
+          },
+          "400": {
+            "description": "Invalid MongoDB game ID.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Game not found.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal server error.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/developers": {
+      "get": {
+        "tags": [
+          "Developers"
+        ],
+        "summary": "Get all developers",
+        "description": "Returns every developer in the developers collection.",
+        "operationId": "getAllDevelopers",
+        "responses": {
+          "200": {
+            "description": "Developers retrieved successfully.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/Developer"
+                  }
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal server error.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "Developers"
+        ],
+        "summary": "Create a developer",
+        "description": "Creates a new developer after validating the request body.",
+        "operationId": "createDeveloper",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/DeveloperInput"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Developer created successfully.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CreatedResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid developer data.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ValidationError"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal server error.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/developers/{id}": {
+      "get": {
+        "tags": [
+          "Developers"
+        ],
+        "summary": "Get one developer",
+        "description": "Returns one developer using its MongoDB document ID.",
+        "operationId": "getDeveloperById",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/DeveloperId"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Developer retrieved successfully.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Developer"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid MongoDB developer ID.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Developer not found.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal server error.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "Developers"
+        ],
+        "summary": "Update a developer",
+        "description": "Updates an existing developer using its MongoDB document ID.",
+        "operationId": "updateDeveloper",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/DeveloperId"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/DeveloperInput"
+              }
+            }
+          }
+        },
+        "responses": {
+          "204": {
+            "description": "Developer updated successfully."
+          },
+          "400": {
+            "description": "Invalid developer ID or invalid developer data.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ValidationError"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Developer not found.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal server error.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "Developers"
+        ],
+        "summary": "Delete a developer",
+        "description": "Deletes a developer using its MongoDB document ID.",
+        "operationId": "deleteDeveloper",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/DeveloperId"
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Developer deleted successfully."
+          },
+          "400": {
+            "description": "Invalid MongoDB developer ID.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Developer not found.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal server error.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

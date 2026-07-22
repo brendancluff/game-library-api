@@ -1,0 +1,139 @@
+@baseUrl = http://localhost:8080
+
+#########################################
+### Get one game
+GET {{baseUrl}}/games/{{gameId}}
+
+### Update game
+PUT {{baseUrl}}/games/{{gameId}}
+Content-Type: application/json
+
+{
+  "title": "The Legend of Zelda: Breath of the Wild",
+  "genre": "Action-adventure",
+  "platform": "Nintendo Switch",
+  "releaseDate": "2017-03-03",
+  "developer": "Nintendo EPD",
+  "publisher": "Nintendo",
+  "rating": 9.5,
+  "completed": true,
+  "description": "An updated open-world adventure game set in Hyrule."
+}
+
+### Invalid game data
+POST {{baseUrl}}/games
+Content-Type: application/json
+
+{
+  "title": "",
+  "genre": "",
+  "platform": "",
+  "releaseDate": "not-a-date",
+  "developer": "",
+  "publisher": "",
+  "rating": 20,
+  "completed": "maybe",
+  "description": "Short"
+}
+
+### Invalid game ID
+GET {{baseUrl}}/games/not-a-valid-id
+
+### Valid but nonexistent game ID
+GET {{baseUrl}}/games/64b123456789012345678901
+
+### Delete game
+DELETE {{baseUrl}}/games/{{gameId}}#########################################
+
+@baseUrl = http://localhost:8080
+@gameId = 6a612f69ed48a5b853846211
+@developerId = 6a614326ed48a5b853846212
+
+### Get all games
+GET {{baseUrl}}/games
+
+### Create Game
+POST {{baseUrl}}/games
+Content-Type: application/json
+
+{
+  "title": "The Legend of Zelda: Breath of the Wild",
+  "genre": "Action-adventure",
+  "platform": "Nintendo Switch",
+  "releaseDate": "2017-03-03",
+  "developer": "Nintendo EPD",
+  "publisher": "Nintendo",
+  "rating": 10,
+  "completed": true,
+  "description": "An open-world adventure game."
+}
+
+#########################################
+# DEVELOPERS
+#########################################
+
+### Get all developers
+GET {{baseUrl}}/developers
+
+### Create developer
+POST {{baseUrl}}/developers
+Content-Type: application/json
+
+{
+  "name": "Nintendo EPD",
+  "country": "Japan",
+  "foundedYear": 2015,
+  "website": "https://www.nintendo.com",
+  "active": true
+}
+
+### Get one developer
+GET {{baseUrl}}/developers/{{developerId}}
+
+### Update developer
+PUT {{baseUrl}}/developers/{{developerId}}
+Content-Type: application/json
+
+{
+  "name": "Nintendo Entertainment Planning and Development",
+  "country": "Japan",
+  "foundedYear": 2015,
+  "website": "https://www.nintendo.com",
+  "active": true
+}
+
+### Invalid developer data
+POST {{baseUrl}}/developers
+Content-Type: application/json
+
+{
+  "name": "",
+  "country": "",
+  "foundedYear": 3000,
+  "website": "not-a-url",
+  "active": "perhaps"
+}
+
+### Invalid developer ID
+GET {{baseUrl}}/developers/not-a-valid-id
+
+### Valid but nonexistent developer ID
+GET {{baseUrl}}/developers/64b123456789012345678901
+
+### Delete developer
+DELETE {{baseUrl}}/developers/{{developerId}}
+
+### Get all developers
+GET {{baseUrl}}/developers
+
+### Create Developer
+POST {{baseUrl}}/developers
+Content-Type: application/json
+
+{
+  "name": "Nintendo EPD",
+  "country": "Japan",
+  "foundedYear": 2015,
+  "website": "https://www.nintendo.com",
+  "active": true
+}
