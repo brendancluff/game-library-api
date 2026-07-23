@@ -5,12 +5,16 @@
     "version": "1.0.0",
     "description": "REST API for managing video games and game developers."
   },
-  "servers": [
-    {
-      "url": "http://localhost:8080",
-      "description": "Local development server"
-    }
-  ],
+ "servers": [
+  {
+    "url": "http://localhost:8080",
+    "description": "Local development server"
+  },
+  {
+    "url": "https://game-library-api-lkqx.onrender.com",
+    "description": "Render production server"
+  }
+],
   "tags": [
     {
       "name": "Games",
