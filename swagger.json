@@ -5,16 +5,16 @@
     "version": "1.0.0",
     "description": "REST API for managing video games and game developers."
   },
- "servers": [
-  {
-    "url": "http://localhost:8080",
-    "description": "Local development server"
-  },
-  {
-    "url": "https://game-library-api-lkqx.onrender.com",
-    "description": "Render production server"
-  }
-],
+  "servers": [
+    {
+      "url": "https://game-library-api-kxqv.onrender.com",
+      "description": "Render production server"
+    },
+    {
+      "url": "http://localhost:8080",
+      "description": "Local development server"
+    }
+  ],
   "tags": [
     {
       "name": "Games",
@@ -291,6 +291,14 @@
         },
         "example": "6a614326ed48a5b853846212"
       }
+    },
+    "securitySchemes": {
+      "sessionAuth": {
+        "type": "apiKey",
+        "in": "cookie",
+        "name": "connect.sid",
+        "description": "Authentication is performed using the Express session cookie created after signing in through /auth/google."
+      }
     }
   },
   "paths": {
@@ -375,8 +383,26 @@
                 }
               }
             }
+          },
+          "401": {
+            "description": "Authentication required. User must sign in with Google.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "example": {
+                  "message": "Authentication required. Please log in with Google."
+                }
+              }
+            }
           }
-        }
+        },
+        "security": [
+          {
+            "sessionAuth": []
+          }
+        ]
       }
     },
     "/games/{id}": {
@@ -490,8 +516,26 @@
                 }
               }
             }
+          },
+          "401": {
+            "description": "Authentication required. User must sign in with Google.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "example": {
+                  "message": "Authentication required. Please log in with Google."
+                }
+              }
+            }
           }
-        }
+        },
+        "security": [
+          {
+            "sessionAuth": []
+          }
+        ]
       },
       "delete": {
         "tags": [
@@ -538,8 +582,26 @@
                 }
               }
             }
+          },
+          "401": {
+            "description": "Authentication required. User must sign in with Google.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "example": {
+                  "message": "Authentication required. Please log in with Google."
+                }
+              }
+            }
           }
-        }
+        },
+        "security": [
+          {
+            "sessionAuth": []
+          }
+        ]
       }
     },
     "/developers": {
@@ -623,8 +685,26 @@
                 }
               }
             }
+          },
+          "401": {
+            "description": "Authentication required. User must sign in with Google.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "example": {
+                  "message": "Authentication required. Please log in with Google."
+                }
+              }
+            }
           }
-        }
+        },
+        "security": [
+          {
+            "sessionAuth": []
+          }
+        ]
       }
     },
     "/developers/{id}": {
@@ -738,8 +818,26 @@
                 }
               }
             }
+          },
+          "401": {
+            "description": "Authentication required. User must sign in with Google.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "example": {
+                  "message": "Authentication required. Please log in with Google."
+                }
+              }
+            }
           }
-        }
+        },
+        "security": [
+          {
+            "sessionAuth": []
+          }
+        ]
       },
       "delete": {
         "tags": [
@@ -786,8 +884,26 @@
                 }
               }
             }
+          },
+          "401": {
+            "description": "Authentication required. User must sign in with Google.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "example": {
+                  "message": "Authentication required. Please log in with Google."
+                }
+              }
+            }
           }
-        }
+        },
+        "security": [
+          {
+            "sessionAuth": []
+          }
+        ]
       }
     }
   }
